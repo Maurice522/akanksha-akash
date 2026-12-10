@@ -23,7 +23,8 @@ window.SITE = {
   // One entry per friend. They show up as group-chat messages.
   // TODO: replace the placeholder text and add every friend.
   wishes: [
-    { from: "Maurice", text: "[Your wish for Akanksha & Akash goes here]" }
+    { from: "Maurice", text: "[Your wish for Akanksha & Akash goes here]" },
+    { from: "Shubham", text: "Babul ki duayein leti ja, ja tujhko sukhi sansar mile" }
     // { from: "Friend's name", text: "Their message" },
   ],
 

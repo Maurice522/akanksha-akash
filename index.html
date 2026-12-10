@@ -109,6 +109,9 @@ body.is-anniversary .anni{display:block}
   background:rgba(216,201,170,.75)}
 .pol .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e3d8}
 .pol img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.wall .pol.wide{width:340px}
+.pol.wide .ph{aspect-ratio:4/3}
+.pol.wide img{object-position:center}
 .pol .from{display:block;text-align:center;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 2px 9px}
 .pol p{font-family:var(--hand);font-weight:700;font-size:1.4rem;color:var(--ink);text-align:center;padding:6px 2px 4px;line-height:1.2;min-height:2.2em}
 .pol.empty{cursor:default}
@@ -161,7 +164,7 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
 @media (max-width:520px){
   body{font-size:16px}
   section{padding:70px 16px}
-  .wall{gap:26px 14px;padding:0}.wall .pol{width:calc(50% - 7px)}
+  .wall{gap:26px 14px;padding:0}.wall .pol{width:calc(50% - 7px)}.wall .pol.wide{width:min(100%,340px)}
   .pol{padding:7px 7px 2px}.pol p{font-size:1.12rem}.pol::before{width:52px;height:18px;top:-8px}
   .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
   .kit{grid-template-columns:1fr 1fr;gap:10px}
@@ -405,6 +408,8 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   $("wall").innerHTML = P.length
     ? P.map((p,i)=>`<figure class="pol reveal" style="${style(i)}" data-i="${i}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><div class="ph"><img src="${esc(p.src)}" alt="${esc(p.caption||"Photo "+(i+1))}" loading="lazy"></div><p>${esc(p.caption||"")}</p>${p.from?`<small class="from">from ${esc(p.from)}</small>`:""}</figure>`).join("")
     : [0,1,2].map(i=>`<figure class="pol empty reveal" style="${style(i)}"><div class="ph">photo</div><p>coming soon</p></figure>`).join("");
+  $("wall").querySelectorAll(".pol img").forEach(img=>{ const mark=()=>{ if(img.naturalWidth>img.naturalHeight*1.05) img.closest(".pol").classList.add("wide"); };
+    img.complete&&img.naturalWidth ? mark() : img.addEventListener("load",mark,{once:true}); });
   let li=0; const lb=$("lightbox");
   const showLb=()=>{ const p=P[li]; $("lbImg").src=p.src; $("lbImg").alt=p.caption||""; $("lbCap").textContent=(p.caption||"")+(p.from?`  — ${p.from}`:""); $("lbCount").textContent=`${li+1} / ${P.length}`;
     $("lbPrev").style.display=$("lbNext").style.display=P.length>1?"":"none"; };

@@ -37,7 +37,9 @@ window.SITE = {
 
   // ── PHOTOS ──────────────────────────────────────────────
   // Files live in media/photos/. Captions are handwritten on the polaroid.
+  // Optional `from` adds a small "from Name" credit under the caption.
   photos: [
+    { src: "media/photos/06.jpg", caption: "We learnt to dance badly and never underestimated it.", from: "Faizan" },
     { src: "media/photos/01.jpg", caption: "Guest of honour" },
     { src: "media/photos/02.jpg", caption: "Nap squad" },
     { src: "media/photos/03.jpg", caption: "Partners in crime" },

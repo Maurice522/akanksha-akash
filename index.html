@@ -99,7 +99,7 @@ body.is-anniversary .anni{display:block}
 .typing-note{font-size:.72rem;color:var(--muted);margin-left:40px;margin-top:-4px}
 
 /* ---------- polaroid wall ---------- */
-.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;margin-top:48px;padding:0 6px}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px 26px;margin-top:48px;padding:0 6px}
 .wall .pol{width:220px}
 .pol{background:#fff;padding:11px 11px 4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 28px -16px rgba(42,37,34,.45);cursor:zoom-in;position:relative}
 .pol.reveal{opacity:0;transform:translateY(24px) rotate(var(--rot,0deg))}
@@ -109,6 +109,7 @@ body.is-anniversary .anni{display:block}
   background:rgba(216,201,170,.75)}
 .pol .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e3d8}
 .pol img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.pol .from{display:block;text-align:center;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 2px 9px}
 .pol p{font-family:var(--hand);font-weight:700;font-size:1.4rem;color:var(--ink);text-align:center;padding:6px 2px 4px;line-height:1.2;min-height:2.2em}
 .pol.empty{cursor:default}
 .pol.empty .ph{display:grid;place-items:center;color:var(--muted);font-family:var(--hand);font-size:1.3rem}
@@ -402,10 +403,10 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   const rots=[-3,2,-1.5,3,-2,1.5,-3,2.5];
   const style=i=>`--rot:${rots[i%rots.length]}deg;--tape:${(i%2?3:-3)}deg`;
   $("wall").innerHTML = P.length
-    ? P.map((p,i)=>`<figure class="pol reveal" style="${style(i)}" data-i="${i}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><div class="ph"><img src="${esc(p.src)}" alt="${esc(p.caption||"Photo "+(i+1))}" loading="lazy"></div><p>${esc(p.caption||"")}</p></figure>`).join("")
+    ? P.map((p,i)=>`<figure class="pol reveal" style="${style(i)}" data-i="${i}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><div class="ph"><img src="${esc(p.src)}" alt="${esc(p.caption||"Photo "+(i+1))}" loading="lazy"></div><p>${esc(p.caption||"")}</p>${p.from?`<small class="from">from ${esc(p.from)}</small>`:""}</figure>`).join("")
     : [0,1,2].map(i=>`<figure class="pol empty reveal" style="${style(i)}"><div class="ph">photo</div><p>coming soon</p></figure>`).join("");
   let li=0; const lb=$("lightbox");
-  const showLb=()=>{ const p=P[li]; $("lbImg").src=p.src; $("lbImg").alt=p.caption||""; $("lbCap").textContent=p.caption||""; $("lbCount").textContent=`${li+1} / ${P.length}`;
+  const showLb=()=>{ const p=P[li]; $("lbImg").src=p.src; $("lbImg").alt=p.caption||""; $("lbCap").textContent=(p.caption||"")+(p.from?`  — ${p.from}`:""); $("lbCount").textContent=`${li+1} / ${P.length}`;
     $("lbPrev").style.display=$("lbNext").style.display=P.length>1?"":"none"; };
   const openLb=i=>{ li=i; showLb(); lb.classList.add("open"); document.body.style.overflow="hidden"; $("lbClose").focus(); };
   const closeLb=()=>{ lb.classList.remove("open"); document.body.style.overflow=""; };

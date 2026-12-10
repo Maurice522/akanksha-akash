@@ -100,7 +100,7 @@ body.is-anniversary .anni{display:block}
 
 /* ---------- polaroid wall ---------- */
 .wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:34px 26px;margin-top:48px;padding:0 6px}
-.wall .pol{width:220px}
+.wall .pol{width:265px}
 .pol{background:#fff;padding:11px 11px 4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 28px -16px rgba(42,37,34,.45);cursor:zoom-in;position:relative}
 .pol.reveal{opacity:0;transform:translateY(24px) rotate(var(--rot,0deg))}
 .pol.reveal.in{opacity:1;transform:rotate(var(--rot,0deg));transition:opacity .8s ease,transform .3s ease}
@@ -109,7 +109,7 @@ body.is-anniversary .anni{display:block}
   background:rgba(216,201,170,.75)}
 .pol .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e3d8}
 .pol img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.wall .pol.wide{width:340px}
+.wall .pol.wide{width:400px}
 .pol.wide .ph{aspect-ratio:4/3}
 .pol.wide img{object-position:center}
 .pol .from{display:block;text-align:center;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 2px 9px}
@@ -164,8 +164,8 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
 @media (max-width:520px){
   body{font-size:16px}
   section{padding:70px 16px}
-  .wall{gap:26px 14px;padding:0}.wall .pol{width:calc(50% - 7px)}.wall .pol.wide{width:min(100%,340px)}
-  .pol{padding:7px 7px 2px}.pol p{font-size:1.12rem}.pol::before{width:52px;height:18px;top:-8px}
+  .wall{gap:26px 14px;padding:0}.wall .pol{width:min(80%,290px)}.wall .pol.wide{width:min(100%,400px)}
+  .pol{padding:9px 9px 3px}.pol p{font-size:1.3rem}.pol::before{width:52px;height:18px;top:-8px}
   .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
   .kit{grid-template-columns:1fr 1fr;gap:10px}
   .clock{grid-template-columns:repeat(3,1fr);gap:8px}

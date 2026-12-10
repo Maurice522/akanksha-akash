@@ -43,7 +43,7 @@ window.SITE = {
     { src: "media/photos/07.jpg", caption: "Pretending to work since forever" },
     { src: "media/photos/08.jpg", caption: "Festive nights, front row" },
     { src: "media/photos/09.jpg", caption: "The gang, plus the fluffiest member" },
-    { src: "media/photos/10.jpg", caption: "Mall-rat era" }
+    { src: "media/photos/10.jpg", caption: "Window shopping, professionally" }
   ],
 
   // ── MUSIC (optional) ────────────────────────────────────

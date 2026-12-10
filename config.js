@@ -7,9 +7,14 @@ window.SITE = {
   bride: "Akanksha",
   groom: "Akash",
 
-  // Wedding date in India time (IST). Used only for the yearly
-  // "Happy Nth Anniversary" mode on 12 December — no countdown is shown.
+  // Wedding date in India time (IST). The "married for" clock counts up
+  // from this moment, and every 12 December shows "Happy Nth anniversary".
   weddingDate: "2026-12-12T20:00:00+05:30",
+
+  // ── PHOTO OF THE COUPLE (top of the page) ───────────────
+  // e.g. "media/couple.jpg". Until it's set, their initials are shown instead.
+  couplePhoto: "",
+  couplePhotoCaption: "the happy couple",
 
   // Name of the friends' group, shown in the chat header.
   groupName: "Shaadi Squad",

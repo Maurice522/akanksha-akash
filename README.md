@@ -7,14 +7,20 @@ A static, single-page site, with no build step and no backend.
 - `media/photos/`: put photos here and list them in `config.js`.
 
 ## What the page does by itself
-There is no countdown. The headline changes by date (IST):
+The headline changes by date (IST):
 | When | Headline |
 |---|---|
 | Before the wedding | "Our favourite two are getting hitched!" |
-| 12 Dec 2026 | "It's shaadi day!!" |
-| First year after | "Just married!!" |
-| Every 12 December from 2027 | "Happy Nth Anniversary!" with a confetti burst |
-| Other days after that | "Still the cutest couple in the gang" |
+| 12 Dec 2026 | "It's shaadi day!" |
+| First month after | "Just married!" |
+| Rest of the first year | "Congrats on N months of marriage!" |
+| Every 12 December from 2027 | "Happy Nth anniversary!" with a confetti burst |
+| Other days after that | "Congrats on N years of marriage!" |
+
+Below the hero, a **"Married for"** clock counts up live (years, months, days, hours, minutes, seconds) from 12 Dec 2026, 8 PM IST. Before that it shows zeros and when it starts.
+
+## Couple photo
+Put the photo in `media/` (e.g. `media/couple.jpg`) and set `couplePhoto: "media/couple.jpg"` in `config.js`. Until then their initials are shown in the frame.
 
 ## Wishes
 Add one `{ from, text }` per friend in `config.js`. Each wish shows as a group-chat message.

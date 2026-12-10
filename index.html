@@ -40,11 +40,29 @@ h2 em{color:var(--rust)}
 
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 20px}
-.hero-inner{max-width:760px}
+.hero-inner{max-width:980px;width:100%}
 .topline{display:flex;align-items:center;justify-content:center;gap:14px}
 .topline::before,.topline::after{content:"";width:40px;height:1px;background:var(--line)}
-.hero-kick{font-family:var(--hand);font-size:clamp(1.6rem,5.5vw,2.1rem);color:var(--rust);margin-top:34px;line-height:1.2}
-.names{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,14vw,7.5rem);line-height:1;margin:14px 0 8px;letter-spacing:-.01em}
+.hero-kick{font-family:var(--hand);font-size:clamp(1.6rem,5.5vw,2.1rem);color:var(--rust);margin-top:26px;line-height:1.2}
+.couple{width:250px;margin:34px auto 0;background:#fff;padding:10px 10px 4px;transform:rotate(-2deg);position:relative;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 34px -18px rgba(42,37,34,.5)}
+.couple::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(216,201,170,.75)}
+.couple .ph{aspect-ratio:4/5;overflow:hidden;background:#ebe4d8}
+.couple img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.couple .mono{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.4rem;color:var(--rust)}
+.couple .mono i{font-size:.75em;color:var(--muted);padding:0 .08em}
+.couple figcaption{font-family:var(--hand);font-weight:700;font-size:1.45rem;padding:6px 2px 4px;line-height:1.2}
+
+/* ---------- married-for clock ---------- */
+#together{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clock{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:760px;margin:36px auto 0}
+.clock div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 6px 14px}
+.clock b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.clock span{display:block;margin-top:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.clock.waiting b{color:#bfb4a5}
+.tog-note{margin-top:26px}
+.tog-note b{color:var(--ink)}
+.names{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,11vw,7rem);line-height:1;margin:14px 0 8px;letter-spacing:-.01em}
 .names .amp{font-style:italic;color:var(--rust);padding:0 .12em}
 .hindi{font-family:var(--hindi);font-size:clamp(1.2rem,4.5vw,1.5rem);color:var(--olive)}
 .hero-sub{color:var(--muted);max-width:460px;margin:18px auto 0}
@@ -142,6 +160,8 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   .pol{padding:7px 7px 2px}.pol p{font-size:1.12rem}.pol::before{width:52px;height:18px;top:-8px}
   .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
   .kit{grid-template-columns:1fr 1fr;gap:10px}
+  .clock{grid-template-columns:repeat(3,1fr);gap:8px}
+  .couple{width:210px}
   .note{padding:16px 14px}.note h3{font-size:.98rem}.note p{font-size:.86rem}
 }
 @media (prefers-reduced-motion:reduce){
@@ -157,12 +177,31 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   <section class="hero" id="top">
     <div class="hero-inner">
       <div class="topline eyebrow"><span>From the gang · <span id="dateLine">12 December 2026</span></span></div>
+      <figure class="couple" id="couple"><div class="ph" id="couplePh"></div><figcaption id="coupleCap"></figcaption></figure>
       <div class="hero-kick" id="heroKick">Our favourite two are getting hitched!</div>
       <h1 class="names"><span id="bName">Akanksha</span><span class="amp">&amp;</span><span id="gName">Akash</span></h1>
       <div class="anni" id="anniBadge"></div>
       <div class="hindi">शादी मुबारक हो!</div>
       <p class="hero-sub" id="heroSub"></p>
       <button class="btn" id="partyBtn" type="button">Congrats</button>
+    </div>
+  </section>
+
+  <section id="together">
+    <div class="wrap center">
+      <div class="reveal">
+        <span class="kicker" id="togKick">and counting</span>
+        <h2>Married <em>for</em></h2>
+      </div>
+      <div class="clock reveal" id="clock" aria-live="off">
+        <div><b id="cY">0</b><span id="lY">years</span></div>
+        <div><b id="cMo">0</b><span id="lMo">months</span></div>
+        <div><b id="cD">0</b><span id="lD">days</span></div>
+        <div><b id="cH">0</b><span id="lH">hours</span></div>
+        <div><b id="cMi">0</b><span id="lMi">minutes</span></div>
+        <div><b id="cS">0</b><span id="lS">seconds</span></div>
+      </div>
+      <p class="lead tog-note reveal" id="togNote"></p>
     </div>
   </section>
 
@@ -259,6 +298,19 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
     if (p.m===WM && p.d===WD && p.y>WY) return {mode:"anniversary",n:p.y-WY};
     return {mode:"married",n:p.y-WY-((p.m<WM||(p.m===WM&&p.d<WD))?1:0)};
   }
+  // calendar time since the wedding (IST): years, months, days, h, m, s
+  const TOD=(WED+IST)%864e5;                                   // wedding time of day, IST
+  const anchor=m=>{ const Y=WY+Math.floor((WM+m)/12), M=(WM+m)%12, dim=new Date(Date.UTC(Y,M+1,0)).getUTCDate();
+    return Date.UTC(Y,M,Math.min(WD,dim))+TOD-IST; };
+  function since(t){
+    if (t<WED) return null;
+    const a=ist(WED), b=ist(t);
+    let mo=(b.y-a.y)*12+(b.m-a.m); if(anchor(mo)>t) mo--;
+    let r=t-anchor(mo); const d=Math.floor(r/864e5); r-=d*864e5;
+    const h=Math.floor(r/36e5); r-=h*36e5; const mi=Math.floor(r/6e4); r-=mi*6e4;
+    return {y:Math.floor(mo/12),mo:mo%12,months:mo,d,h,mi,s:Math.floor(r/1e3),days:Math.floor((t-WED)/864e5)};
+  }
+  const pl=(n,w)=>`${n.toLocaleString("en-IN")} ${w}${n===1?"":"s"}`;
   function nextAnni(t){ let y=Math.max(ist(t).y,WY+1); if(Date.UTC(y,WM,WD)-IST<=t) y++; return {y,n:y-WY}; }
   const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -276,8 +328,10 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
     else if (st.mode==="today"){ k.textContent="It's shaadi day!"; sub.textContent="Today's the day. The gang is ready to dance, eat and cry, in that order."; }
     else if (st.mode==="anniversary"){ k.textContent=`Happy ${ord(st.n)} anniversary!`;
       $("anniBadge").textContent=`${st.n} year${st.n>1?"s":""} down, forever to go`; sub.textContent="The gang still remembers the dance floor. Happy anniversary, you two."; }
-    else if (st.n<1){ k.textContent="Just married!"; sub.textContent="Welcome to married life. For the record, the gang is still coming over every weekend."; }
-    else { k.textContent="Still the cutest couple in the gang"; sub.textContent="Some things never change, and we hope you two never do."; }
+    else if (st.n<1){ const m=(since(t)||{months:0}).months;
+      k.textContent = m<1 ? "Just married!" : `Congrats on ${pl(m,"month")} of marriage!`;
+      sub.textContent="Welcome to married life. For the record, the gang is still coming over every weekend."; }
+    else { k.textContent=`Congrats on ${pl(st.n,"year")} of marriage!`; sub.textContent="Still the cutest couple in the gang. Some things never change, and we hope you two never do."; }
     const na=nextAnni(t);
     $("nextAnni").innerHTML = st.mode==="anniversary"
       ? `Happy <b>${ord(st.n)}</b> anniversary. See you next year.`
@@ -285,7 +339,34 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
     return st;
   }
   let cur=applyMode();
-  setInterval(()=>{ const st=state(now()); if(st.mode!==cur.mode||st.n!==cur.n){ cur=applyMode(); if(st.mode!=="before") burst(200); } },5000);
+  setInterval(()=>{ const st=state(now()), changed=st.mode!==cur.mode||st.n!==cur.n; cur=applyMode(); if(changed&&st.mode!=="before") burst(200); },5000);
+
+  /* ---------- couple photo ---------- */
+  const cp=(S.couplePhoto||"").trim();
+  $("couplePh").innerHTML = cp
+    ? `<img src="${esc(cp)}" alt="${esc(B)} and ${esc(G)}" fetchpriority="high">`
+    : `<div class="mono" aria-label="${esc(B)} and ${esc(G)}">${esc(B.charAt(0))}<i>&amp;</i>${esc(G.charAt(0))}</div>`;
+  $("coupleCap").textContent = S.couplePhotoCaption==null ? "the happy couple" : S.couplePhotoCaption;
+
+  /* ---------- married-for clock ---------- */
+  const CL=[["cY","lY","y","year"],["cMo","lMo","mo","month"],["cD","lD","d","day"],["cH","lH","h","hour"],["cMi","lMi","mi","minute"],["cS","lS","s","second"]];
+  const wedTime=(()=>{ const h=Math.floor(TOD/36e5), m=Math.floor(TOD%36e5/6e4); return `${h%12||12}${m?":"+String(m).padStart(2,"0"):""} ${h<12?"AM":"PM"}`; })();
+  function tick(){
+    const t=now(), st=state(t), s=since(t);
+    $("clock").classList.toggle("waiting",!s);
+    CL.forEach(([n,l,key,word])=>{ const v=s?s[key]:0; $(n).textContent=v; $(l).textContent=word+(v===1?"":"s"); });
+    let kick, note;
+    if (!s){ kick="the clock starts soon";
+      note = st.mode==="today" ? `It starts ticking at <b>${wedTime} tonight</b>, when it's official.`
+                               : `It starts ticking at <b>${wedTime} on ${WD} ${MONTHS[WM]} ${WY}</b>, when it's official.`; }
+    else if (st.mode==="anniversary"){ kick=`happy ${ord(st.n)} anniversary!`; note=`<b>${pl(st.n,"year")}</b> together today. Congratulations, you two!`; }
+    else if (s.days<1){ kick="and counting"; note="Officially married. <b>Congratulations, you two!</b>"; }
+    else if (s.months<1){ kick="and counting"; note=`That's <b>${pl(s.days,"day")}</b> of married life so far. Congratulations!`; }
+    else if (st.n<1){ kick=`congrats on ${pl(s.months,"month")}!`; note=`That's <b>${pl(s.days,"day")}</b> of putting up with each other. Proud of you two.`; }
+    else { kick=`congrats on ${pl(st.n,"year")}!`; note=`That's <b>${pl(s.days,"day")}</b> together, and the gang is still proud of you.`; }
+    $("togKick").textContent=kick; $("togNote").innerHTML=note;
+  }
+  tick(); setInterval(tick,1000);
 
   /* ---------- group chat ---------- */
   const WISH=(S.wishes||[]).filter(x=>x&&x.from&&x.text);
@@ -371,7 +452,7 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.1});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-  window.__wish={state,nextAnni,ord,now};
+  window.__wish={state,nextAnni,ord,now,since};
 })();
 </script>
 </body>

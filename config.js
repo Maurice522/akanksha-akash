@@ -12,7 +12,7 @@ window.SITE = {
   weddingDate: "2026-12-12T20:00:00+05:30",
 
   // Name of the friends' group, shown in the chat header.
-  groupName: "Shaadi Squad 💍",
+  groupName: "Shaadi Squad",
 
   // ── WISHES FROM THE GANG ────────────────────────────────
   // One entry per friend. They show up as group-chat messages.
@@ -33,11 +33,11 @@ window.SITE = {
   // ── PHOTOS ──────────────────────────────────────────────
   // Files live in media/photos/. Captions are handwritten on the polaroid.
   photos: [
-    { src: "media/photos/01.jpg", caption: "Guest of honour 🐾" },
+    { src: "media/photos/01.jpg", caption: "Guest of honour" },
     { src: "media/photos/02.jpg", caption: "Nap squad" },
     { src: "media/photos/03.jpg", caption: "Partners in crime" },
     { src: "media/photos/04.jpg", caption: "Ready for the baraat" },
-    { src: "media/photos/05.jpg", caption: "No comments 😂" }
+    { src: "media/photos/05.jpg", caption: "No comments" }
   ],
 
   // ── MUSIC (optional) ────────────────────────────────────

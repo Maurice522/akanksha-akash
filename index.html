@@ -353,6 +353,7 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   const wedTime=(()=>{ const h=Math.floor(TOD/36e5), m=Math.floor(TOD%36e5/6e4); return `${h%12||12}${m?":"+String(m).padStart(2,"0"):""} ${h<12?"AM":"PM"}`; })();
   function tick(){
     const t=now(), st=state(t), s=since(t);
+    $("together").hidden=!s;                          // only appears once they are married
     $("clock").classList.toggle("waiting",!s);
     CL.forEach(([n,l,key,word])=>{ const v=s?s[key]:0; $(n).textContent=v; $(l).textContent=word+(v===1?"":"s"); });
     let kick, note;

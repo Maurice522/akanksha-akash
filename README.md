@@ -17,7 +17,7 @@ The headline changes by date (IST):
 | Every 12 December from 2027 | "Happy Nth anniversary!" with a confetti burst |
 | Other days after that | "Congrats on N years of marriage!" |
 
-Below the hero, a **"Married for"** clock counts up live (years, months, days, hours, minutes, seconds) from 12 Dec 2026, 8 PM IST. Before that it shows zeros and when it starts.
+Below the hero, a **"Married for"** clock counts up live (years, months, days, hours, minutes, seconds) from 12 Dec 2026, 8 PM IST. The section stays hidden until then, so nothing on the page says "married" before the wedding.
 
 ## Couple photo
 Put the photo in `media/` (e.g. `media/couple.jpg`) and set `couplePhoto: "media/couple.jpg"` in `config.js`. Until then their initials are shown in the frame.

@@ -18,14 +18,15 @@ window.SITE = {
 
   // Name of the friends' group, shown in the chat header.
   groupName: "Shaadi Squad",
+  groupCreator: "Maurice",          // shown as "Maurice created this group…"
 
   // ── WISHES FROM THE GANG ────────────────────────────────
   // One entry per friend. They show up as group-chat messages.
-  // TODO: replace the placeholder text and add every friend.
+  // Add every friend here.
   wishes: [
-    { from: "Maurice", text: "[Your wish for Akanksha & Akash goes here]" },
     { from: "Shubham", text: "Babul ki duayein leti ja, ja tujhko sukhi sansar mile" },
-    { from: "Preyansh", text: "Kripya apne sasural walo pr taras khaye aur unka saara gussa apne patidev pr nikale🙏" }
+    { from: "Preyansh", text: "Kripya apne sasural walo pr taras khaye aur unka saara gussa apne patidev pr nikale🙏" },
+    { from: "Manpreet", text: "Sasural jake content ki koi kami na rahe, tathastu" }
     // { from: "Friend's name", text: "Their message" },
   ],
 

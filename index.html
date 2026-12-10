@@ -388,7 +388,7 @@ function startPage(){
   $("groupName").textContent=gname;
   $("groupInitial").textContent=gname.charAt(0).toUpperCase();
   $("groupMembers").textContent = names.length ? `${names.join(", ")}${names.length<4?" and the gang":""}` : "the whole gang";
-  let chatH = `<div class="sys">${esc(names[0]||"The gang")} created this group for ${esc(B)} &amp; ${esc(G)}</div>`;
+  let chatH = `<div class="sys">${esc(S.groupCreator||names[0]||"The gang")} created this group for ${esc(B)} &amp; ${esc(G)}</div>`;
   WISH.forEach((x,i)=>{ const c=colorOf(x.from), mm=String((i*7+2)%60).padStart(2,"0");
     chatH+=`<div class="msg"><div class="av" style="background:${c}">${esc(x.from.charAt(0).toUpperCase())}</div>
       <div class="bubble"><span class="who" style="color:${c}">${esc(x.from)}</span>${esc(x.text)}<span class="tm">${20+Math.floor(i/8)}:${mm}</span></div></div>`; });

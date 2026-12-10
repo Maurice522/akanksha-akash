@@ -7,11 +7,17 @@ A static, single-page site, with no build step and no backend.
 - `media/photos/`: put photos here and list them in `config.js`.
 
 ## What the page does by itself
-| When | What shows |
+There is no countdown. The headline changes by date (IST):
+| When | Headline |
 |---|---|
-| Before 12 Dec 2026, 8:00 PM IST | "Best wishes to the soon-to-be" plus a countdown (on the day itself: "Today's the big day!") |
-| After the pheras | "Congratulations / Just Married", a "Married for…" counter, and days to the next anniversary |
-| Every 12 December (IST) from 2027 | "Happy Nth Anniversary", a confetti burst and the traditional anniversary name (Paper, Cotton, …) |
+| Before the wedding | "Our favourite two are getting hitched!" |
+| 12 Dec 2026 | "It's shaadi day!!" |
+| First year after | "Just married!!" |
+| Every 12 December from 2027 | "Happy Nth Anniversary!" with a confetti burst |
+| Other days after that | "Still the cutest couple in the gang" |
+
+## Wishes
+Add one `{ from, text }` per friend in `config.js`. Each wish shows as a group-chat message.
 
 **To preview any date**, add `?date=` to the URL, e.g. `?date=2027-12-12` or `?date=2026-12-12T19:59:50` (times are IST).
 

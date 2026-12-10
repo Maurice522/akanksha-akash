@@ -18,7 +18,9 @@
   --serif:"DM Serif Display",Georgia,serif; --hand:"Caveat",cursive; --hindi:"Kalam",cursive; --body:"Karla",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%}
+body{overflow-x:clip}                          /* clip, not hidden: hidden turns <body> into a second scroll box */
+@supports not (overflow:clip){html{overflow-x:hidden}}
 body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:17px}
 img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}

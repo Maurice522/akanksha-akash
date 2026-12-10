@@ -45,7 +45,7 @@ window.SITE = {
     { src: "media/photos/09.jpg", caption: "The gang, plus the fluffiest member" },
     { src: "media/photos/10.jpg", caption: "Window shopping, professionally" },
     { src: "media/photos/11.jpg", caption: "Cubicle besties" },
-    { src: "media/photos/12.jpg", caption: "Last ones in the office, as usual" }
+    { src: "media/photos/12.jpg", caption: "Quick sync. Zero agenda. 📸" }
   ],
 
   // ── MUSIC (optional) ────────────────────────────────────

@@ -24,7 +24,8 @@ window.SITE = {
   // TODO: replace the placeholder text and add every friend.
   wishes: [
     { from: "Maurice", text: "[Your wish for Akanksha & Akash goes here]" },
-    { from: "Shubham", text: "Babul ki duayein leti ja, ja tujhko sukhi sansar mile" }
+    { from: "Shubham", text: "Babul ki duayein leti ja, ja tujhko sukhi sansar mile" },
+    { from: "Preyansh", text: "Kripya apne sasural walo pr taras khaye aur unka saara gussa apne patidev pr nikale🙏" }
     // { from: "Friend's name", text: "Their message" },
   ],
 

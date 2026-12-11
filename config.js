@@ -26,7 +26,8 @@ window.SITE = {
   wishes: [
     { from: "Shubham", text: "Babul ki duayein leti ja, ja tujhko sukhi sansar mile" },
     { from: "Preyansh", text: "Kripya apne sasural walo pr taras khaye aur unka saara gussa apne patidev pr nikale🙏" },
-    { from: "Manpreet", text: "Sasural jake content ki koi kami na rahe, tathastu" }
+    { from: "Manpreet", text: "Sasural jake content ki koi kami na rahe, tathastu" },
+    { from: "Rishita", text: "Congratulations for starting a new chapter of your life, Akanksha. Hope its all that you’ve dreamt of and more. You owe me a treat once I’m back!" }
     // { from: "Friend's name", text: "Their message" },
   ],
 

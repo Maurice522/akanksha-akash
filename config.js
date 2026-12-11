@@ -49,7 +49,11 @@ window.SITE = {
     { src: "media/photos/10.jpg", caption: "Window shopping, professionally" },
     { src: "media/photos/11.jpg", caption: "Soon to be a camera professional advising the wedding photographer" },
     { src: "media/photos/12.jpg", caption: "Quick sync. Zero agenda. 📸" },
-    { src: "media/photos/13.jpg", caption: "Do not disturb: lunch in progress" }
+    { src: "media/photos/13.jpg", caption: "Do not disturb: lunch in progress" },
+    { src: "media/photos/14.jpg", caption: "Chai break that turned into a photoshoot" },
+    { src: "media/photos/15.jpg", caption: "Stay wild (but be home by 10)" },
+    { src: "media/photos/16.jpg", caption: "Parking lot photoshoot, as one does" },
+    { src: "media/photos/17.jpg", caption: "The whole gang, festival mode on" }
   ],
 
   // ── MUSIC (optional) ────────────────────────────────────

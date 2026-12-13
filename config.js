@@ -40,7 +40,7 @@ window.SITE = {
   //   video: { embed: "https://www.youtube.com/embed/VIDEO_ID" }        (YouTube)
   //   video: { embed: "https://drive.google.com/file/d/FILE_ID/preview" } (Google Drive)
   // Use "embed" for big files (GitHub won't take files over 100 MB).
-  video: null,
+  video: { src: "media/video.mp4", poster: "media/video-poster.jpg" },
 
   // ── PHOTOS ──────────────────────────────────────────────
   // Files live in media/photos/. Captions are handwritten on the polaroid.

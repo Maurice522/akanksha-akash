@@ -133,6 +133,8 @@ body.is-anniversary .anni{display:block}
 /* ---------- video ---------- */
 .screen{max-width:820px;margin:40px auto 0;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .screen video,.screen iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block}
+.screen.tall{max-width:400px}
+.screen.tall video{aspect-ratio:9/16}
 .screen .soon{aspect-ratio:16/9;border-radius:8px;background:#ebe4d8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
 .screen .soon .play{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:1.2rem;padding-left:4px}
 .screen .soon b{font-family:var(--serif);font-weight:400;font-size:1.5rem}
@@ -438,6 +440,7 @@ function startPage(){
   if (V&&V.embed) vb.innerHTML=`<iframe src="${esc(V.embed)}" title="Video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   else if (V&&V.src) vb.innerHTML=`<video controls playsinline preload="metadata"${V.poster?` poster="${esc(V.poster)}"`:""}><source src="${esc(V.src)}"></video>`;
   else vb.innerHTML=`<div class="soon"><div class="play">▶</div><b>Premiering soon</b><small>The gang is still editing (and arguing about the music).</small></div>`;
+  { const fv=vb.querySelector("video"); if(fv){ const t=()=>{ if(fv.videoHeight>fv.videoWidth) vb.classList.add("tall"); }; fv.readyState>=1?t():fv.addEventListener("loadedmetadata",t,{once:true}); } }
 
   /* ---------- survival kit ---------- */
   const KIT=[

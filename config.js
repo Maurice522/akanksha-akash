@@ -31,7 +31,8 @@ window.SITE = {
     { from: "Preyansh", text: "Kripya apne sasural walo pr taras khaye aur unka saara gussa apne patidev pr nikale🙏" },
     { from: "Manpreet", text: "Sasural jake content ki koi kami na rahe, tathastu" },
     { from: "Rishita", text: "Congratulations for starting a new chapter of your life, Akanksha. Hope its all that you’ve dreamt of and more. You owe me a treat once I’m back!" },
-    { from: "Maurice", text: "Akanksha congratulations! I love our chai pr charcha 😂. Akash is very lucky. Make sure he knows it. 💃🏻🧿" }
+    { from: "Maurice", text: "Akanksha congratulations! I love our chai pr charcha 😂. Akash is very lucky. Make sure he knows it. 💃🏻🧿" },
+    { from: "Yashika", text: "Finally, the moment has arrived! Heartiest congratulations, Akanksha! Wishing you a lifetime of love, laughter and endless couple goals. Now let the happily-ever-after roll! ❤️🥂" }
     // { from: "Friend's name", text: "Their message" },
   ],
 

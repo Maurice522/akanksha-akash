@@ -57,7 +57,8 @@ window.SITE = {
     { src: "media/photos/14.jpg", caption: "Chai break that turned into a photoshoot" },
     { src: "media/photos/15.jpg", caption: "Stay wild (but be home by 10)" },
     { src: "media/photos/16.jpg", caption: "Parking lot photoshoot, as one does" },
-    { src: "media/photos/17.jpg", caption: "The whole gang, festival mode on" }
+    { src: "media/photos/17.jpg", caption: "The whole gang, festival mode on" },
+    { src: "media/photos/18.jpg", caption: "Officially stuck with each other" }
   ],
 
   // ── MUSIC (optional) ────────────────────────────────────

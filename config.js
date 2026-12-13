@@ -14,6 +14,9 @@ window.SITE = {
   // ── PHOTO OF THE COUPLE (top of the page) ───────────────
   // e.g. "media/couple.jpg". Until it's set, their initials are shown instead.
   couplePhoto: "",
+  // A short video plays instead of the photo when set (muted loop, tap 🔇 for sound).
+  coupleVideo: "media/couple.mp4",
+  coupleVideoPoster: "media/couple-poster.jpg",
   couplePhotoCaption: "the happy couple",
 
   // Name of the friends' group, shown in the chat header.

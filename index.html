@@ -53,6 +53,10 @@ h2 em{color:var(--rust)}
 .couple::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(216,201,170,.75)}
 .couple .ph{aspect-ratio:4/5;overflow:hidden;background:#ebe4d8}
 .couple img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.couple.vid{width:280px}
+.couple.vid .ph{aspect-ratio:9/16;position:relative}
+.couple video{width:100%;height:100%;object-fit:cover;display:block}
+.couple .snd{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1rem;cursor:pointer;line-height:1}
 .couple .mono{height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.4rem;color:var(--rust)}
 .couple .mono i{font-size:.75em;color:var(--muted);padding:0 .08em}
 .couple figcaption{font-family:var(--hand);font-weight:700;font-size:1.45rem;padding:6px 2px 4px;line-height:1.2}
@@ -170,6 +174,7 @@ footer{padding:80px 20px 110px;text-align:center;border-top:1px solid var(--line
   .kit{grid-template-columns:1fr 1fr;gap:10px}
   .clock{grid-template-columns:repeat(3,1fr);gap:8px}
   .couple{width:210px}
+  .couple.vid{width:230px}
   .note{padding:16px 14px}.note h3{font-size:.98rem}.note p{font-size:.86rem}
 }
 @media (prefers-reduced-motion:reduce){
@@ -353,10 +358,15 @@ function startPage(){
   setInterval(()=>{ const st=state(now()), changed=st.mode!==cur.mode||st.n!==cur.n; cur=applyMode(); if(changed&&st.mode!=="before") burst(200); },5000);
 
   /* ---------- couple photo ---------- */
-  const cp=(S.couplePhoto||"").trim();
-  $("couplePh").innerHTML = cp
+  const cp=(S.couplePhoto||"").trim(), cvid=(S.coupleVideo||"").trim();
+  if (cvid) $("couple").classList.add("vid");
+  $("couplePh").innerHTML = cvid
+    ? `<video src="${esc(cvid)}"${S.coupleVideoPoster?` poster="${esc(S.coupleVideoPoster)}"`:""} autoplay muted loop playsinline preload="auto" aria-label="${esc(B)} and ${esc(G)}"></video><button class="snd" type="button" aria-label="Turn sound on">🔇</button>`
+    : cp
     ? `<img src="${esc(cp)}" alt="${esc(B)} and ${esc(G)}" fetchpriority="high">`
     : `<div class="mono" aria-label="${esc(B)} and ${esc(G)}">${esc(B.charAt(0))}<i>&amp;</i>${esc(G.charAt(0))}</div>`;
+  if (cvid) { const v=$("couplePh").querySelector("video"), b=$("couplePh").querySelector(".snd");
+    b.addEventListener("click",()=>{ v.muted=!v.muted; if(!v.muted) v.play(); b.textContent=v.muted?"🔇":"🔊"; b.setAttribute("aria-label",v.muted?"Turn sound on":"Turn sound off"); }); }
   $("coupleCap").textContent = S.couplePhotoCaption==null ? "the happy couple" : S.couplePhotoCaption;
 
   /* ---------- married-for clock ---------- */
